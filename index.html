@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NMSA — National Maritime Safety Authority of Papua New Guinea</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+    <div class="container nav-flex">
+        <a href="index.html" class="logo">
+            <div class="logo-emblem"><i class="fas fa-anchor"></i></div>
+            <div class="logo-text">
+                <span class="logo-name">NMSA</span>
+                <span class="logo-sub">Papua New Guinea</span>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="initiatives.html">Initiatives</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="btn-emergency" id="openModal" aria-label="Report Incident">
+            <i class="fas fa-exclamation-triangle"></i> Report Incident
+        </button>
+        <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="initiatives.html">Initiatives</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+        <button class="btn-emergency btn-emergency-mobile" id="openModalMobile">
+            <i class="fas fa-exclamation-triangle"></i> Report Incident
+        </button>
+    </div>
+</nav>
+
+<!-- ════════════════════════════════════════════════════
+     INCIDENT REPORT MODAL
+════════════════════════════════════════════════════ -->
+<div class="modal-backdrop" id="incidentModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <div class="modal-icon"><i class="fas fa-ship"></i></div>
+                <div>
+                    <h2 id="modalTitle">Report a Maritime Incident</h2>
+                    <p>NMSA Maritime Rescue Coordination Centre</p>
+                </div>
+            </div>
+            <button class="modal-close" id="closeModal" aria-label="Close"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="modal-alert">
+                <i class="fas fa-phone-volume"></i>
+                <p><strong>Life at risk?</strong> Call the MRCC Hotline immediately: <strong>1234 1234</strong> (24 hours). This form is for non-emergency reporting and follow-up incidents.</p>
+            </div>
+            <form id="incidentForm">
+                <div class="form-divider">Incident Details</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="incidentType">Incident Type <span class="required">*</span></label>
+                        <select id="incidentType" required>
+                            <option value="" disabled selected>Select incident type…</option>
+                            <option>Vessel in Distress</option>
+                            <option>Person Overboard</option>
+                            <option>Vessel Collision</option>
+                            <option>Vessel Fire / Explosion</option>
+                            <option>Grounding / Stranding</option>
+                            <option>Oil Spill / Pollution</option>
+                            <option>Capsizing / Flooding</option>
+                            <option>Missing Vessel</option>
+                            <option>Unsafe Vessel Operation</option>
+                            <option>Port / Harbour Incident</option>
+                            <option>Other Maritime Incident</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="severity">Severity Level <span class="required">*</span></label>
+                        <select id="severity" required>
+                            <option value="" disabled selected>Select severity…</option>
+                            <option>Distress – Immediate danger to life</option>
+                            <option>Urgency – May need assistance</option>
+                            <option>Safety – Hazardous situation</option>
+                            <option>Minor – No immediate danger</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row triple">
+                    <div class="form-group">
+                        <label for="incidentDate">Date of Incident <span class="required">*</span></label>
+                        <input type="date" id="incidentDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="incidentTime">Time (local)</label>
+                        <input type="time" id="incidentTime">
+                    </div>
+                    <div class="form-group">
+                        <label for="personsInvolved">Persons Involved</label>
+                        <input type="number" id="personsInvolved" placeholder="e.g. 5" min="0">
+                    </div>
+                </div>
+                <div class="form-row single">
+                    <div class="form-group">
+                        <label for="location">Incident Location <span class="required">*</span></label>
+                        <input type="text" id="location" placeholder="e.g. 5nm NW of Alotau, GPS: -10.123, 150.456" required>
+                    </div>
+                </div>
+                <div class="form-divider">Vessel Information</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vesselName">Vessel Name</label>
+                        <input type="text" id="vesselName" placeholder="e.g. MV Kimbe Star">
+                    </div>
+                    <div class="form-group">
+                        <label for="vesselType">Vessel Type</label>
+                        <select id="vesselType">
+                            <option value="" disabled selected>Select type…</option>
+                            <option>Cargo Ship</option>
+                            <option>Passenger Ferry</option>
+                            <option>Fishing Vessel</option>
+                            <option>Small Craft / Dinghy</option>
+                            <option>Tanker</option>
+                            <option>Tug / Workboat</option>
+                            <option>Government / Official Vessel</option>
+                            <option>Unknown</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="vesselReg">Registration / IMO Number</label>
+                        <input type="text" id="vesselReg" placeholder="e.g. PNG-1234">
+                    </div>
+                    <div class="form-group">
+                        <label for="flag">Flag State</label>
+                        <input type="text" id="flag" placeholder="e.g. Papua New Guinea">
+                    </div>
+                </div>
+                <div class="form-divider">Your Details</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reporterName">Your Full Name <span class="required">*</span></label>
+                        <input type="text" id="reporterName" placeholder="Full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reporterPhone">Contact Number <span class="required">*</span></label>
+                        <input type="tel" id="reporterPhone" placeholder="+675 XXXX XXXX" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="reporterEmail">Email Address</label>
+                        <input type="email" id="reporterEmail" placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="relation">Your Relation to Incident</label>
+                        <select id="relation">
+                            <option value="" disabled selected>Select…</option>
+                            <option>Vessel Master / Crew</option>
+                            <option>Passenger</option>
+                            <option>Eyewitness</option>
+                            <option>Coast Watcher</option>
+                            <option>Port Authority</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row single">
+                    <div class="form-group">
+                        <label for="description">Description of Incident <span class="required">*</span></label>
+                        <textarea id="description" placeholder="Describe what happened, current conditions, weather, any actions already taken…" required></textarea>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <div class="modal-footer-note">
+                <strong>Emergency: 1234 1234</strong><br>
+                MRCC Port Moresby — 24/7 Operations
+            </div>
+            <div class="modal-btns">
+                <button class="btn-ghost" id="cancelModal">Cancel</button>
+                <button class="btn-primary" id="submitIncident"><i class="fas fa-paper-plane"></i> Submit Report</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════════════ -->
+<header class="hero">
+    <div class="hero-ocean"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-orb"></div>
+    <div class="hero-particles" id="particles"></div>
+    <div class="container hero-content">
+        <div class="hero-label">Papua New Guinea Maritime Authority</div>
+        <h1>Guardians of<br><em>PNG Waters</em></h1>
+        <p>Ensuring a safe, efficient, and environmentally responsible shipping sector across Papua New Guinea's vast maritime territory — from the Coral Sea to the Bismarck Archipelago.</p>
+        <div class="hero-buttons">
+            <a href="about.html" class="btn-primary"><i class="fas fa-compass"></i> Our Mandate</a>
+            <a href="tel:12341234" class="btn-secondary"><i class="fas fa-phone-alt"></i> Emergency: 1234 1234</a>
+        </div>
+    </div>
+    <div class="scroll-cue">
+        Scroll <span class="scroll-cue-arrow">↓</span>
+    </div>
+</header>
+
+<!-- ════════════════════════════════════════════════════
+     STATS BAR
+════════════════════════════════════════════════════ -->
+<div class="stats-bar">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item reveal">
+                <div class="stat-num"><span class="count" data-target="5200">0</span><sup>km</sup></div>
+                <div class="stat-label">Coastline Covered</div>
+            </div>
+            <div class="stat-item reveal reveal-delay-1">
+                <div class="stat-num"><span class="count" data-target="6">0</span><sup>+</sup></div>
+                <div class="stat-label">Maritime Provinces</div>
+            </div>
+            <div class="stat-item reveal reveal-delay-2">
+                <div class="stat-num"><span class="count" data-target="300">0</span><sup>+</sup></div>
+                <div class="stat-label">Registered Vessels</div>
+            </div>
+            <div class="stat-item reveal reveal-delay-3">
+                <div class="stat-num"><span class="count" data-target="24">0</span><sup>/7</sup></div>
+                <div class="stat-label">MRCC Operations</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     PILLARS
+════════════════════════════════════════════════════ -->
+<section class="pillars-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">Core Functions</div>
+            <h2 class="section-title">What We <span>Protect</span></h2>
+        </div>
+        <div class="pillars-grid">
+            <div class="pillar-card reveal">
+                <span class="pillar-num">01</span>
+                <div class="pillar-icon"><i class="fas fa-life-ring"></i></div>
+                <h3>Search &amp; Rescue</h3>
+                <p>Coordinating rapid emergency response operations across PNG waters via the Maritime Rescue Coordination Centre (MRCC), operating around the clock to save lives at sea.</p>
+            </div>
+            <div class="pillar-card reveal reveal-delay-1">
+                <span class="pillar-num">02</span>
+                <div class="pillar-icon"><i class="fas fa-ship"></i></div>
+                <h3>Vessel Safety</h3>
+                <p>Enforcing rigorous inspections, surveys, and registration standards for all vessels operating in PNG territorial waters and under the PNG flag internationally.</p>
+            </div>
+            <div class="pillar-card reveal reveal-delay-2">
+                <span class="pillar-num">03</span>
+                <div class="pillar-icon"><i class="fas fa-water"></i></div>
+                <h3>Marine Environment</h3>
+                <p>Protecting our oceans and coastlines through pollution prevention, oil spill response readiness, and enforcement of environmental regulations across all ports.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     PROJECTS PREVIEW
+════════════════════════════════════════════════════ -->
+<section class="projects-section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">Active Programs</div>
+            <h2 class="section-title">Current <span>Initiatives</span></h2>
+        </div>
+        <div class="project-grid">
+            <div class="project-card reveal">
+                <div class="project-img placeholder-blue">
+                    <i class="fas fa-map-marked-alt project-img-icon"></i>
+                </div>
+                <div class="project-info">
+                    <h3>Maritime &amp; Waterways Safety</h3>
+                    <p>Improving navigational aids, marker buoys, and community safety awareness across 6 maritime provinces to reduce vessel accidents and fatalities.</p>
+                    <span class="project-tag">Ongoing</span>
+                </div>
+            </div>
+            <div class="project-card reveal reveal-delay-1">
+                <div class="project-img placeholder-navy">
+                    <i class="fas fa-anchor project-img-icon"></i>
+                </div>
+                <div class="project-info">
+                    <h3>Small Craft Safety Act</h3>
+                    <p>Rolling out the Small Craft Act framework to register dinghies and small vessels, train operators, and improve safety standards in coastal communities.</p>
+                    <span class="project-tag">In Progress</span>
+                </div>
+            </div>
+            <div class="project-card reveal reveal-delay-2">
+                <div class="project-img placeholder-gold">
+                    <i class="fas fa-cogs project-img-icon"></i>
+                </div>
+                <div class="project-info">
+                    <h3>Engine Room Simulator</h3>
+                    <p>Modernizing maritime training infrastructure with state-of-the-art simulation technology for the next generation of PNG marine engineers and officers.</p>
+                    <span class="project-tag tag-gold">Development</span>
+                </div>
+            </div>
+        </div>
+        <div style="text-align:center;margin-top:2.5rem;">
+            <a href="initiatives.html" class="btn-secondary">View All Initiatives <i class="fas fa-arrow-right" style="font-size:.75rem"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     MISSION STRIP
+════════════════════════════════════════════════════ -->
+<section class="mission-strip">
+    <div class="container">
+        <div class="mission-inner">
+            <div class="mission-text reveal">
+                <div class="section-tag" style="justify-content:flex-start">Our Authority</div>
+                <h2>Regulating PNG's Seas with <span style="color:var(--aqua)">Precision &amp; Purpose</span></h2>
+                <p>Established under the National Maritime Safety Authority Act, NMSA is the statutory body responsible for maritime safety, marine environment protection, and seafarer certification across Papua New Guinea.</p>
+                <p>We work in close partnership with international maritime organizations, regional governments, and local communities to uphold the highest standards of safety at sea.</p>
+                <a href="about.html" class="mission-link">Discover our full mandate <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="mission-visual reveal reveal-delay-1">
+                <div class="mission-box">
+                    <div class="mission-feat">
+                        <i class="fas fa-certificate"></i>
+                        <h4>Certification</h4>
+                        <p>Seafarer competency and training certification services.</p>
+                    </div>
+                    <div class="mission-feat">
+                        <i class="fas fa-broadcast-tower"></i>
+                        <h4>MRCC</h4>
+                        <p>24/7 Maritime Rescue Coordination Centre operations.</p>
+                    </div>
+                    <div class="mission-feat">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Port State Control</h4>
+                        <p>Foreign vessel inspection and compliance enforcement.</p>
+                    </div>
+                    <div class="mission-feat">
+                        <i class="fas fa-leaf"></i>
+                        <h4>MARPOL</h4>
+                        <p>Marine pollution prevention and environmental compliance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     GALLERY PREVIEW
+════════════════════════════════════════════════════ -->
+<section class="gallery-section" style="background:var(--abyss)">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-tag">Our Work</div>
+            <h2 class="section-title">NMSA <span>In Action</span></h2>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal">
+                <div class="gallery-bg gallery-bg-1"></div>
+                <i class="fas fa-search gallery-icon"></i>
+                <div class="gallery-overlay">
+                    <span class="gallery-label">Operations</span>
+                    <div class="gallery-title">Vessel Inspection</div>
+                </div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-1">
+                <div class="gallery-bg gallery-bg-2"></div>
+                <i class="fas fa-users gallery-icon"></i>
+                <div class="gallery-overlay">
+                    <span class="gallery-label">Outreach</span>
+                    <div class="gallery-title">Community Awareness</div>
+                </div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-2">
+                <div class="gallery-bg gallery-bg-3"></div>
+                <i class="fas fa-lightbulb gallery-icon"></i>
+                <div class="gallery-overlay">
+                    <span class="gallery-label">Aids to Navigation</span>
+                    <div class="gallery-title">Lighthouse Maintenance</div>
+                </div>
+            </div>
+            <div class="gallery-item reveal reveal-delay-3">
+                <div class="gallery-bg gallery-bg-4"></div>
+                <i class="fas fa-tower-broadcast gallery-icon"></i>
+                <div class="gallery-overlay">
+                    <span class="gallery-label">Monitoring</span>
+                    <div class="gallery-title">Port Control</div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align:center;margin-top:2.5rem;">
+            <a href="gallery.html" class="btn-secondary">View Full Gallery <i class="fas fa-images" style="font-size:.8rem"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     ALERT BANNER
+════════════════════════════════════════════════════ -->
+<div class="alert-banner">
+    <div class="container">
+        <div class="alert-inner">
+            <span class="alert-tag">Emergency</span>
+            <p class="alert-text"><strong>Maritime Distress Hotline:</strong> For vessel emergencies, oil spills, or incidents at sea — contact NMSA MRCC on <strong>1234 1234</strong> (24 hours).</p>
+            <a href="tel:12341234" class="alert-action">Call Now <i class="fas fa-phone-alt"></i></a>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════════ -->
+<footer>
+    <div class="container">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <a href="index.html" class="logo" style="margin-bottom:1rem;display:inline-flex">
+                    <div class="logo-emblem"><i class="fas fa-anchor"></i></div>
+                    <div class="logo-text"><span class="logo-name">NMSA</span><span class="logo-sub">Papua New Guinea</span></div>
+                </a>
+                <p>The statutory authority responsible for the safety of life at sea, marine environment protection, and the regulation of maritime transport in Papua New Guinea.</p>
+                <div class="footer-social">
+                    <a class="social-btn" href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a class="social-btn" href="#"><i class="fab fa-twitter"></i></a>
+                    <a class="social-btn" href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a class="social-btn" href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Headquarters</h4>
+                <div class="footer-contact-line"><i class="fas fa-map-marker-alt"></i><p>Defens Haus, Douglas Street<br>Port Moresby, NCD</p></div>
+                <div class="footer-contact-line"><i class="fas fa-mail-bulk"></i><p>PO Box 668<br>Port Moresby, PNG</p></div>
+                <div class="footer-contact-line"><i class="fas fa-phone-alt"></i><p><strong style="color:var(--gold)">1234 1234</strong> (24hr Hotline)</p></div>
+            </div>
+            <div class="footer-col">
+                <h4>Regional Offices</h4>
+                <ul>
+                    <li><span><i class="fas fa-circle-dot"></i>Lae Office</span></li>
+                    <li><span><i class="fas fa-circle-dot"></i>Madang Office</span></li>
+                    <li><span><i class="fas fa-circle-dot"></i>Alotau Office</span></li>
+                    <li><span><i class="fas fa-circle-dot"></i>Rabaul Office</span></li>
+                    <li><span><i class="fas fa-circle-dot"></i>Kimbe Office</span></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i>Report Pollution</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i>Vessel Registration</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i>Seafarer Certification</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i>Tenders &amp; Contracts</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i>Careers</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 National Maritime Safety Authority Papua New Guinea. All Rights Reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Accessibility</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
